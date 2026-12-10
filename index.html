@@ -71,34 +71,88 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand-mark { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand-mark > div {
+      min-width: 0;
+    }
 
     .brand-badge {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       letter-spacing: -0.2px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 10px;
       border-bottom: 2.5px solid var(--gold);
       box-shadow: 0 3px 8px rgba(0, 137, 123, 0.2);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .brand-title { font-size: 0.85rem; font-weight: 700; color: var(--text); display: block; line-height: 1.2; }
-    .brand-sub { font-size: 0.7rem; color: var(--muted); font-weight: 500; display: block; }
+    .brand-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+      display: block;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
 
     .pill-month {
-      background: var(--gold-soft);
-      color: var(--gold-dark);
-      border: 1px solid #f7dfa8;
-      padding: 5px 12px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      outline: none;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    #pilihBulan,
+    select.month-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #fef3c7;
+      color: #d97706;
+      border: 1px solid #fde68a;
       border-radius: 999px;
+      padding: 6px 14px;
       font-size: 0.78rem;
       font-weight: 700;
+      line-height: 1.2;
+      outline: none;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #pilihBulan:focus,
+    #pilihBulan:focus-visible,
+    #pilihBulan:active {
+      outline: none;
+      box-shadow: none;
+      border-color: #f59e0b;
     }
 
     .hero-card {
@@ -505,37 +559,7 @@
 
     .hidden { display: none !important; }
   </style>
-</<style>
-
-  }
-
-  #pilihBulan,
-  select.month-select {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    background-color: #fef3c7 !important;
-    color: #d97706 !important;
-    border: 1px solid #fde68a !important;
-    border-radius: 999px !important;
-    padding: 6px 14px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-    outline: none !important;
-    box-shadow: none !important;
-    -webkit-tap-highlight-color: transparent !important;
-    flex-shrink: 0 !important;
-  }
-
-  #pilihBulan:focus,
-  #pilihBulan:focus-visible,
-  #pilihBulan:active {
-    outline: none !important;
-    box-shadow: none !important;
-    border-color: #f59e0b !important;
-  }
-</style>
->
+</head>
 <body>
 
   <div class="topbar">
@@ -546,21 +570,22 @@
         <span class="brand-sub">Alokasi Pos & Rekap 1 Tahun</span>
       </div>
     </div>
-    <span class="pill-month" id="topMonthBadge"><select id="pilihBulan" aria-label="Pilih Bulan">
-  <option value="Januari">Januari</option>
-  <option value="Februari">Februari</option>
-  <option value="Maret">Maret</option>
-  <option value="April">April</option>
-  <option value="Mei">Mei</option>
-  <option value="Juni">Juni</option>
-  <option value="Juli">Juli</option>
-  <option value="Agustus" selected>Agustus</option>
-  <option value="September">September</option>
-  <option value="Oktober">Oktober</option>
-  <option value="November">November</option>
-  <option value="Desember">Desember</option>
-</select>
-</span>
+    <span class="pill-month" id="topMonthBadge">
+      <select id="pilihBulan" class="month-select" aria-label="Pilih Bulan">
+        <option value="Januari">Januari</option>
+        <option value="Februari">Februari</option>
+        <option value="Maret">Maret</option>
+        <option value="April">April</option>
+        <option value="Mei">Mei</option>
+        <option value="Juni">Juni</option>
+        <option value="Juli">Juli</option>
+        <option value="Agustus" selected>Agustus</option>
+        <option value="September">September</option>
+        <option value="Oktober">Oktober</option>
+        <option value="November">November</option>
+        <option value="Desember">Desember</option>
+      </select>
+    </span>
   </div>
 
   <main class="container">
@@ -841,6 +866,7 @@
     }
 
     function pickMonth(i) {
+      if (i < 0 || i >= MONTHS.length) return;
       monthIdx = i;
       renderMonths();
       renderAll(false);
@@ -886,7 +912,9 @@
       const cur = db[monthIdx];
       const income = Number(cur.income) || 0;
 
-      document.getElementById("topMonthBadge").textContent = mName;
+      const selectBulan = document.getElementById("pilihBulan");
+      if (selectBulan) selectBulan.value = mName;
+
       document.getElementById("heroSubtitle").textContent = `Bismillah • Saldo Bulan ${mName}`;
       if (!skipInput) document.getElementById("incomeInput").value = income || "";
 
@@ -1110,15 +1138,13 @@
     }
 
     function exportCSV() {
-      let csv = "Bulan,Uang Masuk,Amal 10%,Pokok 50%,Penting 15%,Tabungan 15%,Perayaan 10%,Total Keluar,Saldo
-";
+      let csv = "Bulan,Uang Masuk,Amal 10%,Pokok 50%,Penting 15%,Tabungan 15%,Perayaan 10%,Total Keluar,Saldo\n";
       MONTHS.forEach((m, i) => {
         const d = db[i];
         const inc = Number(d.income) || 0;
         const sums = POS_LIST.map(p => (d.items[p.id] || []).reduce((a, b) => a + (Number(b.amount) || 0), 0));
         const out = sums.reduce((a, b) => a + b, 0);
-        csv += `${m},${inc},${sums.join(",")},${out},${inc - out}
-`;
+        csv += `${m},${inc},${sums.join(",")},${out},${inc - out}\n`;
       });
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -1144,6 +1170,11 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    document.getElementById("pilihBulan")?.addEventListener("change", (e) => {
+      const idx = MONTHS.indexOf(e.target.value);
+      if (idx !== -1) pickMonth(idx);
+    });
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", () => {
