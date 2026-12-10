@@ -12,3 +12,5 @@ Aplikasi pencatatan kas bulanan dan rekapitulasi 1 tahun (Januari–Desember) de
 - Rekapitulasi tahunan 1 tahun penuh
 - Ekspor rekap ke **CSV** dan simpan ringkasan kas bulanan sebagai **JPG**
 - Dukungan **PWA** agar dapat dipasang di layar utama HP
+
+
